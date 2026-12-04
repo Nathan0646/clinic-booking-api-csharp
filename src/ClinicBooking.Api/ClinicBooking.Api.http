@@ -1,0 +1,25 @@
+@host = http://localhost:5122
+
+### Book an appointment (use a future date)
+POST {{host}}/api/appointments
+Content-Type: application/json
+
+{ "patientId": 1, "doctorId": 1, "startTime": "2027-01-15T09:00:00" }
+
+### Book the same slot again (should fail with 422 "already booked")
+POST {{host}}/api/appointments
+Content-Type: application/json
+
+{ "patientId": 2, "doctorId": 1, "startTime": "2027-01-15T09:00:00" }
+
+### List appointments
+GET {{host}}/api/appointments
+
+### Reschedule appointment 1
+PATCH {{host}}/api/appointments/1/reschedule
+Content-Type: application/json
+
+{ "startTime": "2027-01-15T11:00:00" }
+
+### Cancel appointment 1
+PATCH {{host}}/api/appointments/1/cancel
