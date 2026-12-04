@@ -52,4 +52,4 @@ The tests use EF Core's InMemory provider, so they check the business logic but 
 ![Tests passing](docs/tests-passing.png)
 
 ## What I learned
-[One or two sentences in your own words, for example: moving from Flask to C# taught me async/await, LINQ queries and dependency injection.]
+Moving from Flask to C# in this project taught me important things such as how to use async/await, and also about dependancy injection.
